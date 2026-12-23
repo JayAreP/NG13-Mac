@@ -1,0 +1,28 @@
+name: dmg
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  dmg:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # no certificate here, so its ad-hoc signed
+      - run: SIGN_ID=- ./build.sh
+
+      - name: make the dmg
+        run: |
+          mkdir stage
+          ditto dist/NG13.app stage/NG13.app
+          ln -s /Applications stage/Applications
+          hdiutil create -volname NG13 -srcfolder stage -format UDZO "NG13-${GITHUB_REF_NAME#v}.dmg"
+
+      - run: gh release upload "$GITHUB_REF_NAME" NG13-*.dmg --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}

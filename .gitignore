@@ -1,0 +1,17 @@
+.build/
+dist/
+.DS_Store
+
+# local notes and my own profiles
+CLAUDE.md
+PLAN.md
+config.json
+
+# drawing drafts, the app only uses g13-board.png
+Resources/g13-styles/
+Resources/g13-cad*.png
+Resources/g13-traced.png
+probe/*.py
+probe/g13-gray.swift
+probe/g13-masks.swift
+probe/trace-g13.swift
